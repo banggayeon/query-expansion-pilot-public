@@ -1,0 +1,37 @@
+{
+  "index": "engineer-notes-example",
+  "text_fields": {"title": 1.6, "body": 1.0},
+  "source_fields": ["equipment_id", "written_at", "title", "body"],
+  "fields": {
+    "equipment": {
+      "path": "equipment_id",
+      "type": "keyword",
+      "description": "문서의 설비 ID. 예시 형식 EQ-17. 설비명이나 부품 번호와 다름.",
+      "pattern": "EQ-[0-9]+",
+      "prefilter": true
+    },
+    "written": {
+      "path": "written_at",
+      "type": "date",
+      "description": "문서를 작성한 시각. 장애 발생일, 교체일, 조치일과 다름.",
+      "prefilter": true
+    }
+  },
+  "vector_field": "embedding",
+  "vector_dims": 1024,
+  "query_prefix": "",
+  "use_rewrite": true,
+  "base_filters": [],
+  "require_user_filters": false,
+  "top_k": 10,
+  "window": 50,
+  "num_candidates": 200,
+  "rrf_k": 60,
+  "weights": {"bm25": 1.0, "dense": 1.0},
+  "timeout_seconds": 30,
+  "endpoints": {
+    "chat": {"url_env": "GEMMA_CHAT_URL", "auth_env": "GEMMA_AUTH", "ca_env": "GEMMA_CA_BUNDLE", "model": "gemma-4", "extra": {}},
+    "embedding": {"url_env": "EMBED_URL", "auth_env": "EMBED_AUTH", "ca_env": "EMBED_CA_BUNDLE", "model": "replace-with-index-embedding-model", "extra": {}},
+    "es": {"url_env": "ES_URL", "auth_env": "ES_AUTH", "ca_env": "ES_CA_BUNDLE"}
+  }
+}

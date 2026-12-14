@@ -1,0 +1,244 @@
+{
+  "as_of": "2026-12-14",
+  "mode": "hybrid",
+  "raw": false,
+  "plan": {
+    "atoms": [
+      {
+        "id": "c1",
+        "span": "2026년 11월 작성된",
+        "field": "written",
+        "op": "on",
+        "value": "2026년 11월"
+      },
+      {
+        "id": "c2",
+        "span": "EQ-17",
+        "field": "equipment",
+        "op": "eq",
+        "value": "EQ-17"
+      },
+      {
+        "id": "c3",
+        "span": "온도 알람",
+        "field": "_text",
+        "op": "verify",
+        "value": "온도 알람이 발생했다"
+      },
+      {
+        "id": "c4",
+        "span": "리셋 이외의 조치로 온도 알람을 해결한",
+        "field": "_text",
+        "op": "verify",
+        "value": "온도 알람을 해결한 조치가 리셋 이외의 조치였다"
+      }
+    ],
+    "where": {
+      "all": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    "keywords": [
+      "온도 알람",
+      "온도 알람 해결"
+    ],
+    "semantic": "EQ-17에서 온도 알람을 리셋 외의 조치로 해결한 2026년 11월 작성 기록",
+    "unresolved": []
+  },
+  "requests": {
+    "bm25:0": {
+      "size": 50,
+      "_source": [
+        "equipment_id",
+        "written_at",
+        "title",
+        "body"
+      ],
+      "track_total_hits": false,
+      "query": {
+        "bool": {
+          "filter": [
+            {
+              "bool": {
+                "filter": [
+                  {
+                    "range": {
+                      "written_at": {
+                        "gte": "2026-11-01T00:00:00+09:00",
+                        "lt": "2026-12-01T00:00:00+09:00",
+                        "format": "strict_date_optional_time"
+                      }
+                    }
+                  },
+                  {
+                    "term": {
+                      "equipment_id": "EQ-17"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "must": [
+            {
+              "bool": {
+                "should": [
+                  {
+                    "multi_match": {
+                      "query": "온도 알람",
+                      "fields": [
+                        "title^1.6",
+                        "body^1.0"
+                      ],
+                      "type": "best_fields",
+                      "operator": "or"
+                    }
+                  },
+                  {
+                    "multi_match": {
+                      "query": "온도 알람 해결",
+                      "fields": [
+                        "title^1.6",
+                        "body^1.0"
+                      ],
+                      "type": "best_fields",
+                      "operator": "or"
+                    }
+                  }
+                ],
+                "minimum_should_match": 1
+              }
+            }
+          ],
+          "should": [
+            {
+              "multi_match": {
+                "query": "온도 알람",
+                "fields": [
+                  "title^1.6",
+                  "body^1.0"
+                ],
+                "type": "phrase",
+                "slop": 0,
+                "boost": 1.6
+              }
+            },
+            {
+              "multi_match": {
+                "query": "온도 알람 해결",
+                "fields": [
+                  "title^1.6",
+                  "body^1.0"
+                ],
+                "type": "phrase",
+                "slop": 0,
+                "boost": 1.6
+              }
+            }
+          ],
+          "minimum_should_match": 0
+        }
+      }
+    },
+    "dense:0": {
+      "size": 50,
+      "_source": [
+        "equipment_id",
+        "written_at",
+        "title",
+        "body"
+      ],
+      "track_total_hits": false,
+      "knn": {
+        "field": "embedding",
+        "k": 50,
+        "num_candidates": 200,
+        "query_vector": "<embedding>",
+        "filter": {
+          "bool": {
+            "filter": [
+              {
+                "bool": {
+                  "filter": [
+                    {
+                      "range": {
+                        "written_at": {
+                          "gte": "2026-11-01T00:00:00+09:00",
+                          "lt": "2026-12-01T00:00:00+09:00",
+                          "format": "strict_date_optional_time"
+                        }
+                      }
+                    },
+                    {
+                      "term": {
+                        "equipment_id": "EQ-17"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "dense:1": {
+      "size": 50,
+      "_source": [
+        "equipment_id",
+        "written_at",
+        "title",
+        "body"
+      ],
+      "track_total_hits": false,
+      "knn": {
+        "field": "embedding",
+        "k": 50,
+        "num_candidates": 200,
+        "query_vector": "<embedding>",
+        "filter": {
+          "bool": {
+            "filter": [
+              {
+                "bool": {
+                  "filter": [
+                    {
+                      "range": {
+                        "written_at": {
+                          "gte": "2026-11-01T00:00:00+09:00",
+                          "lt": "2026-12-01T00:00:00+09:00",
+                          "format": "strict_date_optional_time"
+                        }
+                      }
+                    },
+                    {
+                      "term": {
+                        "equipment_id": "EQ-17"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "embedding_inputs": {
+    "dense:0": "2026년 11월 작성된 EQ-17 기록 중 리셋 이외의 조치로 온도 알람을 해결한 사례",
+    "dense:1": "EQ-17에서 온도 알람을 리셋 외의 조치로 해결한 2026년 11월 작성 기록"
+  },
+  "filter_atom_ids": [
+    "c1",
+    "c2"
+  ],
+  "deferred_atom_ids": [
+    "c3",
+    "c4"
+  ],
+  "warnings": []
+}

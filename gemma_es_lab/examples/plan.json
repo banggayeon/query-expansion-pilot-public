@@ -1,0 +1,46 @@
+{
+  "atoms": [
+    {
+      "id": "c1",
+      "span": "2026년 11월 작성된",
+      "field": "written",
+      "op": "on",
+      "value": "2026년 11월"
+    },
+    {
+      "id": "c2",
+      "span": "EQ-17",
+      "field": "equipment",
+      "op": "eq",
+      "value": "EQ-17"
+    },
+    {
+      "id": "c3",
+      "span": "온도 알람",
+      "field": "_text",
+      "op": "verify",
+      "value": "온도 알람이 발생했다"
+    },
+    {
+      "id": "c4",
+      "span": "리셋 이외의 조치로 온도 알람을 해결한",
+      "field": "_text",
+      "op": "verify",
+      "value": "온도 알람을 해결한 조치가 리셋 이외의 조치였다"
+    }
+  ],
+  "where": {
+    "all": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ]
+  },
+  "keywords": [
+    "온도 알람",
+    "온도 알람 해결"
+  ],
+  "semantic": "EQ-17에서 온도 알람을 리셋 외의 조치로 해결한 2026년 11월 작성 기록",
+  "unresolved": []
+}

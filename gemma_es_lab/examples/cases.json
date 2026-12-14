@@ -1,0 +1,142 @@
+[
+  {
+    "query": "2026년 11월 작성된 EQ-17 기록 중 리셋 이외의 조치로 온도 알람을 해결한 사례",
+    "plan": {
+      "atoms": [
+        {
+          "id": "c1",
+          "span": "2026년 11월 작성된",
+          "field": "written",
+          "op": "on",
+          "value": "2026년 11월"
+        },
+        {
+          "id": "c2",
+          "span": "EQ-17",
+          "field": "equipment",
+          "op": "eq",
+          "value": "EQ-17"
+        },
+        {
+          "id": "c3",
+          "span": "온도 알람",
+          "field": "_text",
+          "op": "verify",
+          "value": "온도 알람이 발생했다"
+        },
+        {
+          "id": "c4",
+          "span": "리셋 이외의 조치로 온도 알람을 해결한",
+          "field": "_text",
+          "op": "verify",
+          "value": "온도 알람을 해결한 조치가 리셋 이외의 조치였다"
+        }
+      ],
+      "where": {
+        "all": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ]
+      },
+      "keywords": [
+        "온도 알람",
+        "온도 알람 해결"
+      ],
+      "semantic": "EQ-17에서 온도 알람을 리셋 외의 조치로 해결한 2026년 11월 작성 기록",
+      "unresolved": []
+    }
+  },
+  {
+    "query": "EQ-17의 과열 또는 EQ-22의 누수 기록",
+    "plan": {
+      "atoms": [
+        {
+          "id": "c1",
+          "span": "EQ-17",
+          "field": "equipment",
+          "op": "eq",
+          "value": "EQ-17"
+        },
+        {
+          "id": "c2",
+          "span": "과열",
+          "field": "_text",
+          "op": "verify",
+          "value": "과열"
+        },
+        {
+          "id": "c3",
+          "span": "EQ-22",
+          "field": "equipment",
+          "op": "eq",
+          "value": "EQ-22"
+        },
+        {
+          "id": "c4",
+          "span": "누수",
+          "field": "_text",
+          "op": "verify",
+          "value": "누수"
+        }
+      ],
+      "where": {
+        "any": [
+          {
+            "all": [
+              "c1",
+              "c2"
+            ]
+          },
+          {
+            "all": [
+              "c3",
+              "c4"
+            ]
+          }
+        ]
+      },
+      "keywords": [
+        "과열",
+        "누수"
+      ],
+      "semantic": "",
+      "unresolved": []
+    }
+  },
+  {
+    "query": "EQ-17을 제외하고 지난달 발생한 진동 문제 찾아줘",
+    "plan": {
+      "atoms": [
+        {
+          "id": "c1",
+          "span": "EQ-17",
+          "field": "equipment",
+          "op": "eq",
+          "value": "EQ-17"
+        },
+        {
+          "id": "c2",
+          "span": "지난달 발생한 진동 문제",
+          "field": "_text",
+          "op": "verify",
+          "value": "진동 문제가 지난달에 발생했다"
+        }
+      ],
+      "where": {
+        "all": [
+          {
+            "not": "c1"
+          },
+          "c2"
+        ]
+      },
+      "keywords": [
+        "진동 문제"
+      ],
+      "semantic": "",
+      "unresolved": []
+    }
+  }
+]
