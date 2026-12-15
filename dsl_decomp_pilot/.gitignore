@@ -15,3 +15,17 @@ lex/
 questions.jsonl
 /gold.jsonl
 REPORT.md
+
+# v3 사용자별 입력, 검수표, 연결 결과
+/local_*
+/conditions.jsonl
+**/MANIFEST.json
+**/COMPLETE.json
+**/ratings.csv
+**/private.json
+**/worksheet.*
+**/diagnostics.jsonl
+**/runs.jsonl
+!examples/replay/diagnostics.jsonl
+!examples/replay/runs.jsonl
+!pilot/runs.jsonl

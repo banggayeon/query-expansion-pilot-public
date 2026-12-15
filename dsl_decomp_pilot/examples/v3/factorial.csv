@@ -1,0 +1,49 @@
+gap,skew,distractor,level,route,searches,pool_k,k,candidates,ranked,pool_hit,hit,conflict
+0,0,0,strict,combined,1,4,2,A1 B1,A1 B1,1,1,0
+0,0,0,strict,split,2,4,2,A1 B1,A1 B1,1,1,0
+0,0,0,balanced,combined,1,4,2,A1 B1,A1 B1,1,1,0
+0,0,0,balanced,split,2,4,2,A1 B1,A1 B1,1,1,0
+0,0,0,relaxed,combined,1,4,2,A1 B1,A1 B1,1,1,0
+0,0,0,relaxed,split,2,4,2,A1 B1,A1 B1,1,1,0
+0,0,1,strict,combined,1,4,2,A1 B1,A1 B1,1,1,0
+0,0,1,strict,split,2,4,2,A1 B1,A1 B1,1,1,0
+0,0,1,balanced,combined,1,4,2,A1 B1,A1 B1,1,1,0
+0,0,1,balanced,split,2,4,2,A1 B1,A1 B1,1,1,0
+0,0,1,relaxed,combined,1,4,2,A1 X B1,A1 X,1,0,1
+0,0,1,relaxed,split,2,4,2,A1 X B1,A1 X,1,0,1
+0,1,0,strict,combined,1,4,2,A1 A2 B1,A1 A2,1,0,0
+0,1,0,strict,split,2,4,2,A1 B1 A2,A1 B1,1,1,0
+0,1,0,balanced,combined,1,4,2,A1 A2 B1,A1 A2,1,0,0
+0,1,0,balanced,split,2,4,2,A1 B1 A2,A1 B1,1,1,0
+0,1,0,relaxed,combined,1,4,2,A1 A2 B1,A1 A2,1,0,0
+0,1,0,relaxed,split,2,4,2,A1 B1 A2,A1 B1,1,1,0
+0,1,1,strict,combined,1,4,2,A1 A2 B1,A1 A2,1,0,0
+0,1,1,strict,split,2,4,2,A1 B1 A2,A1 B1,1,1,0
+0,1,1,balanced,combined,1,4,2,A1 A2 B1,A1 A2,1,0,0
+0,1,1,balanced,split,2,4,2,A1 B1 A2,A1 B1,1,1,0
+0,1,1,relaxed,combined,1,4,2,A1 A2 X B1,A1 A2,1,0,0
+0,1,1,relaxed,split,2,4,2,A1 X A2 B1,A1 X,1,0,1
+1,0,0,strict,combined,1,4,2,A1,A1,0,0,0
+1,0,0,strict,split,2,4,2,A1,A1,0,0,0
+1,0,0,balanced,combined,1,4,2,A1 B1,A1 B1,1,1,0
+1,0,0,balanced,split,2,4,2,A1 B1,A1 B1,1,1,0
+1,0,0,relaxed,combined,1,4,2,A1 B1,A1 B1,1,1,0
+1,0,0,relaxed,split,2,4,2,A1 B1,A1 B1,1,1,0
+1,0,1,strict,combined,1,4,2,A1,A1,0,0,0
+1,0,1,strict,split,2,4,2,A1,A1,0,0,0
+1,0,1,balanced,combined,1,4,2,A1 B1,A1 B1,1,1,0
+1,0,1,balanced,split,2,4,2,A1 B1,A1 B1,1,1,0
+1,0,1,relaxed,combined,1,4,2,A1 X B1,A1 X,1,0,1
+1,0,1,relaxed,split,2,4,2,A1 X B1,A1 X,1,0,1
+1,1,0,strict,combined,1,4,2,A1 A2,A1 A2,0,0,0
+1,1,0,strict,split,2,4,2,A1 A2,A1 A2,0,0,0
+1,1,0,balanced,combined,1,4,2,A1 A2 B1,A1 A2,1,0,0
+1,1,0,balanced,split,2,4,2,A1 B1 A2,A1 B1,1,1,0
+1,1,0,relaxed,combined,1,4,2,A1 A2 B1,A1 A2,1,0,0
+1,1,0,relaxed,split,2,4,2,A1 B1 A2,A1 B1,1,1,0
+1,1,1,strict,combined,1,4,2,A1 A2,A1 A2,0,0,0
+1,1,1,strict,split,2,4,2,A1 A2,A1 A2,0,0,0
+1,1,1,balanced,combined,1,4,2,A1 A2 B1,A1 A2,1,0,0
+1,1,1,balanced,split,2,4,2,A1 B1 A2,A1 B1,1,1,0
+1,1,1,relaxed,combined,1,4,2,A1 A2 X B1,A1 A2,1,0,0
+1,1,1,relaxed,split,2,4,2,A1 X A2 B1,A1 X,1,0,1

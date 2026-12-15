@@ -1,5 +1,7 @@
 # Gemma 4 직접 DSL 생성과 v2 비교 실험
 
+> v3 비교에는 [폴더 전체 검증 및 채점](V3_ko.md)을 사용한다. 아래 기록은 개별 모드 재채점과 v2 구현을 설명한다.
+
 **먼저 `controlled/bm25`에서 direct와 single을 비교한다.** 두 방식 모두 한 번의 모델 호출로 한 개의 검색을 만든다. direct는 실제 ES 필드 경로와 네이티브 Query DSL을 출력한다. single은 v2의 중간 표현을 출력하고 Resolver가 변환한다. 같은 질문에서 single과 planned의 차이를 보면 선택적 분해의 영향을 따로 확인할 수 있다.
 
 ## 연결 없는 재현

@@ -1,8 +1,19 @@
 # Gemma 4와 Elasticsearch 8.15로 한국어 기록 검색하기
 
-> **사내 연동 파일럿** · [에이전트 지시문](AGENT_PROMPT_ko.md)부터 시작한다. 직접 생성과 평가 패치를 이미 통합했다. 별도 패치 적용은 생략한다. 아래 기존 문서의 테스트 수와 예시 결과는 각 버전 기준이다. 통합판은 153개 테스트를 포함한다. 평가 보조 명령은 [평가 안내](EVAL_ko.md)를 참고한다.
+## v3 통제 실험
 
-> **직접 생성 A 비교판** · [실행법, 검증 범위와 변경 내역](DIRECT_ko.md)에서 시작한다. 기존 명령의 기본 비교 대상은 유지된다. 네 방식을 한 번에 비교하려면 `python -B run_pilot.py --demo --controlled --mode hybrid --out demo_compare`를 실행한다.
+[사내 에이전트 지시문](AGENT_PROMPT_ko.md) · [실행과 채점](V3_ko.md) · [지표 읽기](METRICS_ko.md) · [조건 검수](MEANING_ko.md) · [조건 강도와 목적 분리 실험](FACTORIAL_ko.md)
+
+다음 두 명령으로 합성 질문 3개를 실행하고 비교 보고서를 만든다. 매번 새 경로를 지정한다.
+
+```sh
+python -B run_pilot.py --demo --controlled --mode hybrid --out local_run
+python -B -m pilot.report local_run --gold examples/pilot_gold.jsonl --out local_report
+```
+
+`local_report/REPORT.md`에서 원문 대비 근거 손실, 지정 오답과 Dense 보완을 확인한다. 검수용 어휘 절을 로컬에 저장하려면 실행 전에 [검수 안내](MEANING_ko.md)를 참고한다. 기본 설정은 저장하지 않는다.
+
+[직접 생성과 통합 경로](DIRECT_ko.md), [별도 가설 평가](EVAL_ko.md), 아래 v2 기록은 이전 실험을 재현할 때 참고한다. v3 진입점은 위 명령이며 별도 패치가 필요 없다.
 
 이미 색인된 문서에서 검색 후보를 찾는 Python 3.10+ 프로토타입이다. 추가 설치 없이 표준 라이브러리만 사용한다. 기본 검색은 Gemma가 한 번 생성한 조건을 검증해 목적별 어휘 검색과 벡터 검색을 실행한다. [설계 비교 및 검증 결과](DESIGN_ko.md)에서 선택 이유와 한계를 확인할 수 있다.
 
@@ -14,7 +25,7 @@
 
 ## 1. 연결 없이 먼저 실행
 
-ZIP을 푼 뒤 `search_agent_pilot_v2` 폴더에서 실행한다. Windows에서 `python` 명령이 없다면 설치된 Python 3.10 이상의 `py -3`를 사용한다.
+`run_pilot.py`가 있는 폴더에서 실행한다. Windows에서 `python` 명령이 없다면 설치된 Python 3.10 이상의 `py -3`를 사용한다.
 
 ```shell
 python -X utf8 -B -m gemma_es demo

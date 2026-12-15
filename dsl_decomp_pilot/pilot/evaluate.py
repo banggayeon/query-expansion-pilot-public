@@ -62,9 +62,36 @@ def load_gold(path, k):
     return gold
 
 
-def evaluate(gold, path, baseline, pool_k, k):
+def _contract(path, pool_k, k, gold_path):
+    # 기존 python pilot/evaluate.py 호출에서도 같은 검증기를 사용한다.
+    if not __package__:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from pilot.run_contract import validate, file_hash
+    path = Path(path)
+    root = path.parent.parent
+    manifest = validate(root, pool_k, k)
+    require(path.name == "runs.jsonl" and path.parent.name in manifest["modes"],
+            "v3 결과는 원래 실행 폴더에서 채점하세요.")
+    if manifest.get("gold_sha256"):
+        require(gold_path is not None and file_hash(gold_path) == manifest["gold_sha256"],
+                "사전 등록한 정답 파일이 필요합니다.")
+
+
+def evaluate(gold, path, baseline, pool_k, k, *, gold_path=None):
+    entries = list(records(path))
+    if (any("controlled_version" in row for row, _ in entries)
+            or (Path(path).parent.name in ("bm25", "hybrid") and
+                (Path(path).parent.parent / "MANIFEST.json").exists())):
+        _contract(path, pool_k, k, gold_path)
+        if gold_path is not None:
+            require(load_gold(gold_path, k) == gold, "정답 파일과 평가 입력이 다릅니다.")
+    return _evaluate_rows(gold, entries, baseline, pool_k, k)
+
+
+def _evaluate_rows(gold, entries, baseline, pool_k, k):
     scored = {}
-    for row, where in records(path):
+    for row, where in entries:
         qid, system = row.get("qid"), row.get("system")
         require(valid_id(qid) and qid in gold, f"{where} 알 수 없는 qid {qid}")
         require(valid_id(system), f"{where} system 누락")
@@ -190,7 +217,7 @@ def main():
     try:
         require(0 < args.k <= args.pool_k, "0 < k <= pool-k 필요")
         gold = load_gold(args.gold, args.k)
-        details = evaluate(gold, args.runs, args.baseline, args.pool_k, args.k)
+        details = evaluate(gold, args.runs, args.baseline, args.pool_k, args.k, gold_path=args.gold)
         summary = list(summaries(details, args.pool_k, args.k))
         if args.out:
             args.out.mkdir(parents=True, exist_ok=False)

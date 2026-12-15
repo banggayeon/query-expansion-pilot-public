@@ -204,10 +204,21 @@ def main():
     cli.add_argument("--include-single", action="store_true", help="단일 목적 별도 계획")
     cli.add_argument("--include-direct", action="store_true", help="네이티브 DSL 생성 방식 추가")
     cli.add_argument("--controlled", action="store_true", help="네 방식의 순수 어휘 검색 비교. hybrid면 공통 Dense 결합도 별도 출력")
+    cli.add_argument("--audit-plans", action="store_true", help="로컬 진단에 검증된 계획과 권한 절을 뺀 어휘 DSL을 남깁니다. 질의 내용 포함")
+    cli.add_argument("--snapshot", help="고정한 색인·분석기·모델 버전 식별자. 해시만 보관")
+    cli.add_argument("--gold-sha256", help="정답 JSONL의 사전 고정 SHA-256. 검색에는 정답을 전달하지 않습니다")
     cli.add_argument("--verify", action="store_true", help="선택 분해 결과에만 본문 검증을 추가합니다.")
     cli.add_argument("--check-depth", type=int, choices=(10,20), default=10, help="--verify 검토 범위. 10건 최대 2회, 20건 최대 4회")
     cli.add_argument("--out", type=Path, required=True)
     args = cli.parse_args()
+    if not args.controlled and (args.audit_plans or args.snapshot is not None or args.gold_sha256 is not None):
+        cli.error("검수용 계획 저장과 버전 고정은 --controlled에서만 지원합니다.")
+    if args.gold_sha256 is not None:
+        args.gold_sha256 = args.gold_sha256.lower()
+        if len(args.gold_sha256) != 64 or set(args.gold_sha256) - set("0123456789abcdef"):
+            cli.error("--gold-sha256은 64자리 16진수여야 합니다.")
+    if args.snapshot is not None and not args.snapshot.strip():
+        cli.error("--snapshot은 비어 있을 수 없습니다.")
     if args.mode == "dense" and (args.include_direct or args.controlled):
         cli.error("직접 생성한 DSL의 비교에는 bm25 또는 hybrid가 필요합니다.")
     if args.controlled and args.verify:
