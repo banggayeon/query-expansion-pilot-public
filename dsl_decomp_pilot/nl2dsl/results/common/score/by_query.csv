@@ -1,0 +1,61 @@
+﻿qid,group,arm,status,valid,executed,unresolved,empty,pool_hit,hit,hit_low,hit_high,all_relevant_in_pool,preference,conflict,clean_hit,n,top
+q01,written_month,raw,ok,1,1,0,0,1,0,0,0,1,,1,0,10,demo/608692 demo/226108 demo/380760
+q01,written_month,A,ok,1,1,0,0,1,1,1,1,1,,0,1,1,demo/473700
+q01,written_month,B,ok,1,1,0,0,1,1,1,1,1,,0,1,1,demo/473700
+q01,written_month,AD,ok,1,1,0,0,1,1,1,1,1,,0,1,1,demo/473700
+q01,written_month,BD,ok,1,1,0,0,1,1,1,1,1,,0,1,1,demo/473700
+q01,written_month,soft,ok,1,1,0,0,1,1,1,1,1,,1,0,2,demo/473700 demo/650054
+q02,event_date,raw,ok,1,1,0,0,1,0,0,0,1,,1,0,9,demo/765778 demo/658878 demo/445527
+q02,event_date,A,ok,1,1,0,0,1,1,1,1,1,,0,1,1,demo/766997
+q02,event_date,B,ok,1,1,0,0,1,1,1,1,1,,0,1,1,demo/766997
+q02,event_date,AD,ok,1,1,0,0,1,1,1,1,1,,0,1,1,demo/766997
+q02,event_date,BD,ok,1,1,0,0,1,1,1,1,1,,0,1,1,demo/766997
+q02,event_date,soft,ok,1,1,0,0,1,1,1,1,1,,1,0,2,demo/766997 demo/240309
+q03,joint_exclusion,raw,ok,1,1,0,0,1,1,1,1,1,,1,0,8,demo/169351 demo/675553 demo/983648
+q03,joint_exclusion,A,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/342168 demo/983648
+q03,joint_exclusion,B,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/342168 demo/983648
+q03,joint_exclusion,AD,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/342168 demo/983648
+q03,joint_exclusion,BD,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/342168 demo/983648
+q03,joint_exclusion,soft,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/342168 demo/983648
+q04,alternatives,raw,ok,1,1,0,0,1,1,1,1,1,,1,0,10,demo/147468 demo/662727 demo/847923
+q04,alternatives,A,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/662727 demo/396050
+q04,alternatives,B,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/662727 demo/396050
+q04,alternatives,AD,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/662727 demo/396050
+q04,alternatives,BD,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/662727 demo/396050
+q04,alternatives,soft,ok,1,1,0,0,1,1,1,1,1,,1,0,5,demo/847923 demo/662727 demo/396050
+q05,abbreviation,raw,ok,1,1,0,0,1,1,1,1,1,,1,0,9,demo/214499 demo/786830 demo/654410
+q05,abbreviation,A,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/214499 demo/903532
+q05,abbreviation,B,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/214499 demo/903532
+q05,abbreviation,AD,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/214499 demo/903532
+q05,abbreviation,BD,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/214499 demo/903532
+q05,abbreviation,soft,ok,1,1,0,0,1,1,1,1,1,,1,0,4,demo/711885 demo/214499 demo/903532
+q06,preference,raw,ok,1,1,0,0,1,1,1,1,1,0,1,0,10,demo/932605 demo/604915 demo/531722
+q06,preference,A,ok,1,1,0,0,1,1,1,1,1,1,0,1,2,demo/887026 demo/531722
+q06,preference,B,ok,1,1,0,0,1,1,1,1,1,1,0,1,2,demo/887026 demo/531722
+q06,preference,AD,ok,1,1,0,0,1,1,1,1,1,1,0,1,2,demo/887026 demo/531722
+q06,preference,BD,ok,1,1,0,0,1,1,1,1,1,1,0,1,2,demo/887026 demo/531722
+q06,preference,soft,ok,1,1,0,0,1,1,1,1,1,1,1,0,4,demo/604915 demo/887026 demo/531722
+q07,paired_targets,raw,ok,1,1,0,0,1,0,0,1,1,,1,0,10,demo/166503 demo/397327 demo/445051
+q07,paired_targets,A,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/445051 demo/570176
+q07,paired_targets,B,ok,1,1,1,0,1,1,1,1,1,,0,1,2,demo/445051 demo/570176
+q07,paired_targets,AD,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/445051 demo/570176
+q07,paired_targets,BD,ok,1,1,1,0,1,1,1,1,1,,0,1,2,demo/445051 demo/570176
+q07,paired_targets,soft,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/445051 demo/570176
+q08,field_scope,raw,ok,1,1,0,0,1,1,0,1,1,,1,0,5,demo/829874 demo/301157 demo/162466
+q08,field_scope,A,ok,1,1,0,0,1,1,1,1,1,,0,1,1,demo/162466
+q08,field_scope,B,ok,1,1,0,0,1,1,1,1,1,,0,1,1,demo/162466
+q08,field_scope,AD,ok,1,1,0,0,1,1,1,1,1,,0,1,1,demo/162466
+q08,field_scope,BD,ok,1,1,0,0,1,1,1,1,1,,0,1,1,demo/162466
+q08,field_scope,soft,ok,1,1,0,0,1,1,1,1,1,,0,1,1,demo/162466
+q09,cross_field,raw,ok,1,1,0,0,1,1,0,1,1,,1,0,9,demo/813916 demo/251725 demo/509051
+q09,cross_field,A,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/509051 demo/584188
+q09,cross_field,B,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/509051 demo/584188
+q09,cross_field,AD,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/509051 demo/584188
+q09,cross_field,BD,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/509051 demo/584188
+q09,cross_field,soft,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/509051 demo/584188
+q10,scoped_exclusion,raw,ok,1,1,0,0,1,0,0,1,1,,1,0,8,demo/937230 demo/193480 demo/347551
+q10,scoped_exclusion,A,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/193480 demo/481180
+q10,scoped_exclusion,B,ok,1,1,1,0,1,1,1,1,1,,0,1,2,demo/193480 demo/481180
+q10,scoped_exclusion,AD,ok,1,1,0,0,1,1,1,1,1,,0,1,2,demo/193480 demo/481180
+q10,scoped_exclusion,BD,ok,1,1,1,0,1,1,1,1,1,,0,1,2,demo/193480 demo/481180
+q10,scoped_exclusion,soft,ok,1,1,0,0,1,1,1,1,1,,1,0,3,demo/193480 demo/481180 demo/682631
