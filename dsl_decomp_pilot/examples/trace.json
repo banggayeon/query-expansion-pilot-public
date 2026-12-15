@@ -1,0 +1,505 @@
+{
+  "candidate_only": true,
+  "mode": "hybrid",
+  "as_of": "2026-12-15",
+  "plan": {
+    "goals": [
+      {
+        "need": "EQ-17 센서 교체와 온도 또는 압력 관련 작업 중 지난달 작성된 야간 기록 우선",
+        "scope": {
+          "filter": [
+            {
+              "field": "equipment",
+              "op": "eq",
+              "value": "EQ-17"
+            },
+            {
+              "field": "written",
+              "op": "on",
+              "value": "지난달"
+            }
+          ],
+          "must": [
+            {
+              "match_phrase": "센서 교체",
+              "field": "body",
+              "slop": 1
+            }
+          ],
+          "should": [
+            {
+              "match": "온도",
+              "field": "body"
+            },
+            {
+              "match": "압력",
+              "field": "body"
+            }
+          ],
+          "minimum_should_match": 1,
+          "must_not": [
+            {
+              "match_phrase": "점검 예정",
+              "slop": 0
+            }
+          ]
+        },
+        "rank": {
+          "must": [
+            {
+              "match": "센서 교체",
+              "operator": "and",
+              "field": "body"
+            }
+          ],
+          "should": [
+            {
+              "match": "야간",
+              "boost": 2
+            }
+          ],
+          "minimum_should_match": 0
+        },
+        "verify": []
+      }
+    ],
+    "unresolved": []
+  },
+  "reused_routes": {},
+  "warnings": [],
+  "verification": "not_requested",
+  "has_unresolved": false,
+  "requests": {
+    "bm25:0": {
+      "size": 10,
+      "_source": [
+        "equipment_id",
+        "written_at",
+        "title",
+        "body"
+      ],
+      "track_total_hits": false,
+      "timeout": "5000ms",
+      "query": {
+        "bool": {
+          "filter": [
+            {
+              "term": {
+                "tenant": "a"
+              }
+            }
+          ],
+          "must": [
+            {
+              "multi_match": {
+                "query": "EQ-17에서 지난달 작성된 기록 중 본문에 '센서 교체'가 한 단어 간격 이내로 있고 '온도' 또는 '압력'이 필수. '점검 예정' 포함 문서는 제외하고 야간 우선",
+                "fields": [
+                  "title^1.6",
+                  "body^1.0"
+                ],
+                "type": "best_fields",
+                "operator": "or"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "dense:0": {
+      "size": 10,
+      "_source": [
+        "equipment_id",
+        "written_at",
+        "title",
+        "body"
+      ],
+      "track_total_hits": false,
+      "timeout": "5000ms",
+      "knn": {
+        "field": "embedding",
+        "k": 10,
+        "num_candidates": 200,
+        "query_vector": "<embedding>",
+        "filter": {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "tenant": "a"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "bm25:1": {
+      "size": 10,
+      "_source": [
+        "equipment_id",
+        "written_at",
+        "title",
+        "body"
+      ],
+      "track_total_hits": false,
+      "timeout": "5000ms",
+      "query": {
+        "bool": {
+          "filter": [
+            {
+              "term": {
+                "tenant": "a"
+              }
+            },
+            {
+              "bool": {
+                "must": [
+                  {
+                    "match_phrase": {
+                      "body": {
+                        "query": "센서 교체",
+                        "slop": 1,
+                        "boost": 1
+                      }
+                    }
+                  }
+                ],
+                "should": [
+                  {
+                    "match": {
+                      "body": {
+                        "query": "온도",
+                        "operator": "or",
+                        "boost": 1
+                      }
+                    }
+                  },
+                  {
+                    "match": {
+                      "body": {
+                        "query": "압력",
+                        "operator": "or",
+                        "boost": 1
+                      }
+                    }
+                  }
+                ],
+                "filter": [
+                  {
+                    "term": {
+                      "equipment_id": "EQ-17"
+                    }
+                  },
+                  {
+                    "range": {
+                      "written_at": {
+                        "gte": "2026-11-01T00:00:00+09:00",
+                        "lt": "2026-12-01T00:00:00+09:00",
+                        "format": "strict_date_optional_time"
+                      }
+                    }
+                  }
+                ],
+                "must_not": [
+                  {
+                    "multi_match": {
+                      "query": "점검 예정",
+                      "slop": 0,
+                      "boost": 1,
+                      "fields": [
+                        "title^1.6",
+                        "body^1.0"
+                      ],
+                      "type": "phrase"
+                    }
+                  }
+                ],
+                "minimum_should_match": 1
+              }
+            }
+          ],
+          "must": [
+            {
+              "bool": {
+                "must": [
+                  {
+                    "match": {
+                      "body": {
+                        "query": "센서 교체",
+                        "operator": "and",
+                        "boost": 1
+                      }
+                    }
+                  }
+                ],
+                "should": [
+                  {
+                    "multi_match": {
+                      "query": "야간",
+                      "operator": "or",
+                      "boost": 2,
+                      "fields": [
+                        "title^1.6",
+                        "body^1.0"
+                      ],
+                      "type": "best_fields"
+                    }
+                  }
+                ],
+                "minimum_should_match": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "dense:1": {
+      "size": 10,
+      "_source": [
+        "equipment_id",
+        "written_at",
+        "title",
+        "body"
+      ],
+      "track_total_hits": false,
+      "timeout": "5000ms",
+      "knn": {
+        "field": "embedding",
+        "k": 10,
+        "num_candidates": 200,
+        "query_vector": "<embedding>",
+        "filter": {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "tenant": "a"
+                }
+              },
+              {
+                "bool": {
+                  "must": [
+                    {
+                      "match_phrase": {
+                        "body": {
+                          "query": "센서 교체",
+                          "slop": 1,
+                          "boost": 1
+                        }
+                      }
+                    }
+                  ],
+                  "should": [
+                    {
+                      "match": {
+                        "body": {
+                          "query": "온도",
+                          "operator": "or",
+                          "boost": 1
+                        }
+                      }
+                    },
+                    {
+                      "match": {
+                        "body": {
+                          "query": "압력",
+                          "operator": "or",
+                          "boost": 1
+                        }
+                      }
+                    }
+                  ],
+                  "filter": [
+                    {
+                      "term": {
+                        "equipment_id": "EQ-17"
+                      }
+                    },
+                    {
+                      "range": {
+                        "written_at": {
+                          "gte": "2026-11-01T00:00:00+09:00",
+                          "lt": "2026-12-01T00:00:00+09:00",
+                          "format": "strict_date_optional_time"
+                        }
+                      }
+                    }
+                  ],
+                  "must_not": [
+                    {
+                      "multi_match": {
+                        "query": "점검 예정",
+                        "slop": 0,
+                        "boost": 1,
+                        "fields": [
+                          "title^1.6",
+                          "body^1.0"
+                        ],
+                        "type": "phrase"
+                      }
+                    }
+                  ],
+                  "minimum_should_match": 1
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "embedding_inputs": {
+    "dense:0": "EQ-17에서 지난달 작성된 기록 중 본문에 '센서 교체'가 한 단어 간격 이내로 있고 '온도' 또는 '압력'이 필수. '점검 예정' 포함 문서는 제외하고 야간 우선",
+    "dense:1": "EQ-17 센서 교체와 온도 또는 압력 관련 작업 중 지난달 작성된 야간 기록 우선"
+  },
+  "status": "ok",
+  "issues": {},
+  "durations_ms": {
+    "planner": 1.45,
+    "bm25:0": 1.03,
+    "dense:0": 0.19,
+    "bm25:1": 0.29,
+    "dense:1": 0.25,
+    "total": 4.1
+  },
+  "goals": [
+    {
+      "id": "g1",
+      "scoped": true,
+      "own_state": "retrieved",
+      "own_count": 2,
+      "own_top": [
+        {
+          "_index": "demo",
+          "_id": "N1"
+        },
+        {
+          "_index": "demo",
+          "_id": "N2"
+        }
+      ],
+      "baseline_only": false,
+      "verify_required": false,
+      "state": "retrieved",
+      "top": [
+        {
+          "_index": "demo",
+          "_id": "N1"
+        },
+        {
+          "_index": "demo",
+          "_id": "N2"
+        }
+      ],
+      "selected": 2
+    }
+  ],
+  "route_counts": {
+    "bm25:0": 10,
+    "dense:0": 10,
+    "bm25:1": 2,
+    "dense:1": 2
+  },
+  "hits": [
+    {
+      "_index": "demo",
+      "_id": "N1",
+      "_source": {
+        "equipment_id": "EQ-17",
+        "title": "조치 기록",
+        "body": "온도 센서 긴급 교체 야간",
+        "written_at": "2026-10-31T15:00:00Z"
+      },
+      "goals": {
+        "g1": {
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25:1": 1,
+            "dense:1": 1
+          }
+        }
+      }
+    },
+    {
+      "_index": "demo",
+      "_id": "N2",
+      "_source": {
+        "equipment_id": "EQ-17",
+        "title": "조치 기록",
+        "body": "압력 센서 교체 주간",
+        "written_at": "2026-11-30T23:59:59+09:00"
+      },
+      "goals": {
+        "g1": {
+          "rrf_score": 0.03225806451612903,
+          "ranks": {
+            "bm25:1": 2,
+            "dense:1": 2
+          }
+        }
+      }
+    }
+  ],
+  "recovery_hits": [
+    {
+      "_index": "demo",
+      "_id": "N1",
+      "_source": {
+        "equipment_id": "EQ-17",
+        "title": "조치 기록",
+        "body": "온도 센서 긴급 교체 야간",
+        "written_at": "2026-10-31T15:00:00Z"
+      },
+      "ranks": {
+        "bm25:0": 2,
+        "dense:0": 1
+      },
+      "rrf_score": 0.03252247488101534
+    },
+    {
+      "_index": "demo",
+      "_id": "N3",
+      "_source": {
+        "equipment_id": "EQ-17",
+        "title": "조치 기록",
+        "body": "온도 센서 교체 점검 예정",
+        "written_at": "2026-11-04T12:00:00+09:00"
+      },
+      "ranks": {
+        "bm25:0": 1,
+        "dense:0": 2
+      },
+      "rrf_score": 0.03252247488101534
+    },
+    {
+      "_index": "demo",
+      "_id": "N4",
+      "_source": {
+        "equipment_id": "EQ-17",
+        "title": "조치 기록",
+        "body": "압력 센서 교체",
+        "written_at": "2026-11-30T15:00:00Z"
+      },
+      "ranks": {
+        "bm25:0": 4,
+        "dense:0": 3
+      },
+      "rrf_score": 0.03149801587301587
+    },
+    {
+      "_index": "demo",
+      "_id": "N5",
+      "_source": {
+        "equipment_id": "EQ-18",
+        "title": "조치 기록",
+        "body": "온도 센서 교체",
+        "written_at": "2026-11-04T12:00:00+09:00"
+      },
+      "ranks": {
+        "bm25:0": 5,
+        "dense:0": 4
+      },
+      "rrf_score": 0.031009615384615385
+    }
+  ]
+}

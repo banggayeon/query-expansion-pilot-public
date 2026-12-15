@@ -1,0 +1,184 @@
+[
+  {
+    "_id": "N1",
+    "equipment_id": "EQ-17",
+    "title": "조치 기록",
+    "body": "온도 센서 긴급 교체 야간",
+    "tenant": "a",
+    "written_at": "2026-10-31T15:00:00Z",
+    "embedding": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "_id": "N2",
+    "equipment_id": "EQ-17",
+    "title": "조치 기록",
+    "body": "압력 센서 교체 주간",
+    "tenant": "a",
+    "written_at": "2026-11-30T23:59:59+09:00",
+    "embedding": [
+      1,
+      0.1,
+      0
+    ]
+  },
+  {
+    "_id": "N3",
+    "equipment_id": "EQ-17",
+    "title": "조치 기록",
+    "body": "온도 센서 교체 점검 예정",
+    "tenant": "a",
+    "written_at": "2026-11-04T12:00:00+09:00",
+    "embedding": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "_id": "N4",
+    "equipment_id": "EQ-17",
+    "title": "조치 기록",
+    "body": "압력 센서 교체",
+    "tenant": "a",
+    "written_at": "2026-11-30T15:00:00Z",
+    "embedding": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "_id": "N5",
+    "equipment_id": "EQ-18",
+    "title": "조치 기록",
+    "body": "온도 센서 교체",
+    "tenant": "a",
+    "written_at": "2026-11-04T12:00:00+09:00",
+    "embedding": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "_id": "N6",
+    "equipment_id": "EQ-17",
+    "title": "조치 기록",
+    "body": "회전수 센서 교체",
+    "tenant": "a",
+    "written_at": "2026-11-04T12:00:00+09:00",
+    "embedding": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "_id": "N7",
+    "equipment_id": "EQ-17",
+    "title": "조치 기록",
+    "body": "온도 센서 교체",
+    "tenant": "b",
+    "written_at": "2026-11-04T12:00:00+09:00",
+    "embedding": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "_id": "N8",
+    "equipment_id": "EQ-17",
+    "title": "조치 기록",
+    "body": "압력 센서 이상 확인 후 교체",
+    "tenant": "a",
+    "written_at": "2026-11-04T12:00:00+09:00",
+    "embedding": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "_id": "V1",
+    "equipment_id": "EQ-17",
+    "title": "조치 기록",
+    "body": "축 진동 증가 확인",
+    "tenant": "a",
+    "written_at": "2026-11-04T12:00:00+09:00",
+    "embedding": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "_id": "V2",
+    "equipment_id": "EQ-28",
+    "title": "조치 기록",
+    "body": "축 진동 증가 확인",
+    "tenant": "a",
+    "written_at": "2026-11-04T12:00:00+09:00",
+    "embedding": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "_id": "H1",
+    "equipment_id": "EQ-28",
+    "title": "조치 기록",
+    "body": "권선 온도 상승",
+    "tenant": "a",
+    "written_at": "2026-11-04T12:00:00+09:00",
+    "embedding": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "_id": "H2",
+    "equipment_id": "EQ-17",
+    "title": "조치 기록",
+    "body": "권선 온도 상승",
+    "tenant": "a",
+    "written_at": "2026-11-04T12:00:00+09:00",
+    "embedding": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "_id": "R1",
+    "equipment_id": "EQ-17",
+    "title": "조치 기록",
+    "body": "온도 알람 리셋 실패 후 보드 교체 해결",
+    "tenant": "a",
+    "written_at": "2026-11-04T12:00:00+09:00",
+    "embedding": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "_id": "R2",
+    "equipment_id": "EQ-17",
+    "title": "조치 기록",
+    "body": "온도 알람 리셋 성공",
+    "tenant": "a",
+    "written_at": "2026-11-04T12:00:00+09:00",
+    "embedding": [
+      1,
+      0.7,
+      0
+    ]
+  }
+]

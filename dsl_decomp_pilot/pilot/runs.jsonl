@@ -1,0 +1,8 @@
+{"qid":"q1","system":"current","candidates":["a9","a2"],"ranked":["a9","a2"],"latency_ms":20,"searches":1,"llm_calls":0}
+{"qid":"q1","system":"trial","candidates":["a1","a9"],"ranked":["a1"],"latency_ms":80,"searches":2,"llm_calls":1}
+{"qid":"q2","system":"current","candidates":["b1","b0","b2"],"ranked":["b1","b0","b2"],"latency_ms":18,"searches":1,"llm_calls":0}
+{"qid":"q2","system":"trial","candidates":["b1","b0","b2","b4"],"ranked":["b1","b2","b4"],"latency_ms":110,"searches":2,"llm_calls":1}
+{"qid":"q3","system":"current","candidates":["c1","c2","c9"],"ranked":["c1","c2"],"latency_ms":25,"searches":1,"llm_calls":0}
+{"qid":"q3","system":"trial","candidates":["c1","c2","c9"],"ranked":["c1","c9"],"latency_ms":95,"searches":2,"llm_calls":1}
+{"qid":"q4","system":"current","candidates":["d9"],"ranked":["d9"],"latency_ms":23,"searches":1,"llm_calls":0}
+{"qid":"q4","system":"trial","candidates":["d1","d9"],"ranked":["d9"],"latency_ms":91,"searches":2,"llm_calls":1}

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env
+config.json
+*.local.json
+*.pem
+*.key
+
+# 실험 산출물
+*.local.jsonl
+run*/
+demo_out/
+local*/
+lex/
+questions.jsonl
+/gold.jsonl
+REPORT.md

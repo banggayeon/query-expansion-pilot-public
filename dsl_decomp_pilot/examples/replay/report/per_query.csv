@@ -1,0 +1,10 @@
+﻿system,group,qid,pool_hit,hit,coverage,miss,min_pool_set_size,conflict_labeled,conflict,n_candidates,n_ranked,status,check_status,requested_slots,returned_slots,latency_ms,llm_calls,searches,input_tokens,embedding_calls,delta
+raw,복합조건,constraints,1,1,1.0,none,2,1,1,13,10,raw,,40,26,1.85,0,2,,1,0
+raw,설비별 비교,compare,1,1,1.0,none,2,1,1,13,10,raw,,40,13,0.7,0,2,,1,0
+raw,부정 범위,negation,1,1,1.0,none,1,1,1,13,10,raw,,40,20,0.65,0,2,,1,0
+planned,복합조건,constraints,1,1,1.0,none,2,1,0,2,2,ok,,40,24,3.39,1,4,,2,0
+planned,설비별 비교,compare,1,1,1.0,none,2,1,0,9,9,ok,,40,16,2.06,1,6,,3,0
+planned,부정 범위,negation,1,1,1.0,none,1,1,1,10,10,ok,,40,29,5.09,1,4,,2,0
+planned_checked,복합조건,constraints,1,1,1.0,none,2,1,0,2,2,ok,not_run,40,24,3.44,1,4,,2,0
+planned_checked,설비별 비교,compare,1,1,1.0,none,2,1,0,9,9,ok,reviewed,40,16,2.27,3,6,,3,0
+planned_checked,부정 범위,negation,1,1,1.0,none,1,1,0,10,10,ok,reviewed,40,29,5.38,3,4,,2,0
