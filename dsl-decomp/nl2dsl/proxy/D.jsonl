@@ -1,0 +1,10 @@
+{"qid":"q01","output":{"clauses":[{"scope":"전체","kind":"required","condition":"EQ-41 인버터 과열 건에 관한 기록"},{"scope":"전체","kind":"required","condition":"작성일이 지난달인 2026-11-01부터 2026-11-30까지"},{"scope":"전체","kind":"excluded","condition":"제목에 ‘훈련’이 들어간 기록"}]}}
+{"qid":"q02","output":{"clauses":[{"scope":"전체","kind":"required","condition":"EQ-58 냉각수 누수 보고서"},{"scope":"전체","kind":"required","condition":"작성일과 관계없이 본문에 ‘발생일 2026-10-03’이라고 적혀 있음"}]}}
+{"qid":"q03","output":{"clauses":[{"scope":"전체","kind":"required","condition":"EQ-76 유량계 영점 보정 기록"},{"scope":"전체","kind":"excluded","condition":"‘모의’와 ‘야간’이 같은 문서에 모두 나오는 경우만 제외하고 하나만 나오면 남김"}]}}
+{"qid":"q04","output":{"clauses":[{"scope":"전체","kind":"required","condition":"설비가 EQ-32 또는 EQ-83"},{"scope":"전체","kind":"required","condition":"열교환기 결로 또는 착상 사례"},{"scope":"전체","kind":"required","condition":"두 설비 중 어느 설비든 한 건이면 충분함"}]}}
+{"qid":"q05","output":{"clauses":[{"scope":"전체","kind":"required","condition":"EQ-29 서보 드라이브 경보 사례"},{"scope":"전체","kind":"required","condition":"과전류 사례로, ‘과전류’ 또는 그 약어 ‘OC’로만 적은 경우도 포함함"}]}}
+{"qid":"q06","output":{"clauses":[{"scope":"전체","kind":"required","condition":"EQ-64 축 정렬 점검 결과"},{"scope":"전체","kind":"preferred","condition":"레이저 측정 건을 먼저 보여 주되 다른 방식도 허용함"}]}}
+{"qid":"q07","output":{"clauses":[{"scope":"EQ-23","kind":"required","condition":"필터 차압 기록 한 건"},{"scope":"EQ-97","kind":"required","condition":"모터 진동 기록 한 건"}]}}
+{"qid":"q08","output":{"clauses":[{"scope":"전체","kind":"required","condition":"제목에 ‘도막 두께’가 들어 있음"},{"scope":"전체","kind":"required","condition":"같은 문서의 본문에 ‘재측정’이 들어 있음"}]}}
+{"qid":"q09","output":{"clauses":[{"scope":"전체","kind":"required","condition":"‘윤활유’와 ‘철분’이 한 문서에 모두 나와야 하며 두 단어가 제목과 본문에 나뉘어 있어도 됨"}]}}
+{"qid":"q10","output":{"clauses":[{"scope":"전체","kind":"required","condition":"배기팬 소음 기록"},{"scope":"EQ-85","kind":"required","condition":"한 건"},{"scope":"EQ-16","kind":"required","condition":"한 건"},{"scope":"EQ-85","kind":"excluded","condition":"‘시운전’이 적힌 기록"}]}}

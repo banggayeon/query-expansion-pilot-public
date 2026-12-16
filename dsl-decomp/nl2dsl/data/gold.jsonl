@@ -1,0 +1,10 @@
+{"qid":"q01","group":"written_month","sets":[["demo/473700"]],"conflicts":["demo/226108","demo/608692","demo/380760","demo/637969","demo/650054"]}
+{"qid":"q02","group":"event_date","sets":[["demo/766997"]],"conflicts":["demo/445527","demo/658878","demo/765778","demo/240309"]}
+{"qid":"q03","group":"joint_exclusion","sets":[["demo/342168"],["demo/983648"]],"conflicts":["demo/169351","demo/675553","demo/370952"]}
+{"qid":"q04","group":"alternatives","sets":[["demo/662727"],["demo/396050"]],"conflicts":["demo/147468","demo/360720","demo/847923","demo/678286"]}
+{"qid":"q05","group":"abbreviation","sets":[["demo/903532"],["demo/214499"]],"conflicts":["demo/786830","demo/654410","demo/711885"]}
+{"qid":"q06","group":"preference","sets":[["demo/887026"],["demo/531722"]],"conflicts":["demo/932605","demo/604915","demo/693822"]}
+{"qid":"q07","group":"paired_targets","sets":[["demo/570176","demo/445051"]],"conflicts":["demo/892959","demo/397327","demo/166503"]}
+{"qid":"q08","group":"field_scope","sets":[["demo/162466"]],"conflicts":["demo/829874","demo/701850","demo/301157","demo/368262"]}
+{"qid":"q09","group":"cross_field","sets":[["demo/584188"],["demo/509051"]],"conflicts":["demo/813916","demo/251725","demo/704055"]}
+{"qid":"q10","group":"scoped_exclusion","sets":[["demo/481180","demo/193480"]],"conflicts":["demo/937230","demo/542359","demo/682631","demo/347551"]}

@@ -1,0 +1,12 @@
+{
+  "query": {
+    "bool": {
+      "filter": [{"term": {"equipment_id": "EQ-29"}}],
+      "must": [
+        {"multi_match": {"fields": ["title^1.6", "body"], "query": "서보 드라이브", "operator": "and"}},
+        {"multi_match": {"fields": ["title^1.6", "body"], "query": "과전류"}}
+      ],
+      "must_not": [{"match_phrase": {"title": "훈련"}}]
+    }
+  }
+}

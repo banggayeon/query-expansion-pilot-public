@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+.env
+config.json
+*.local.json
+*.pem
+*.key
+
+# 실험 산출물
+*.local.jsonl
+run*/
+demo_out/
+local*/
+lex/
+questions.jsonl
+/gold.jsonl
+REPORT.md
+
+# v3 사용자별 입력, 검수표, 연결 결과
+/local_*
+/conditions.jsonl
+**/MANIFEST.json
+**/COMPLETE.json
+**/ratings.csv
+**/private.json
+**/worksheet.*
+**/diagnostics.jsonl
+**/runs.jsonl
+!examples/replay/diagnostics.jsonl
+!examples/replay/runs.jsonl
+!pilot/runs.jsonl

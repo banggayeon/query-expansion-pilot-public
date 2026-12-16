@@ -1,0 +1,4 @@
+{"qid":"q1","group":"표기","question":"가상 설비 P-01의 VLV 교체 이력은?","sets":[["a1"],["a2"]],"conflicts":["a9"]}
+{"qid":"q2","group":"연결","question":"가상 설비 P-02의 교체 후 새 센서에는 어느 점검 기준이 적용됐나?","sets":[["b1","b2","b3"],["b1","b2","b4"]],"conflicts":["b0"]}
+{"qid":"q3","group":"연결","question":"가상 설비 P-03의 경보가 조치 이후 다시 발생했나?","sets":[["c1","c2"]]}
+{"qid":"q4","group":"표기","question":"가상 설비 P-04에서 온도 편차가 생긴 기록은?","sets":[["d1"]],"conflicts":[]}

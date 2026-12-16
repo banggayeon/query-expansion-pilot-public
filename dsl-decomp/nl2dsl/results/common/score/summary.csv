@@ -1,0 +1,7 @@
+﻿arm,questions,valid,executed,unresolved,empty,pool_hit,hit,hit_low,hit_high,conflict,clean_hit,all_relevant_in_pool,preference
+raw,10,10,10,0,0,10,6,4,8,10,0,10,0
+A,10,10,10,0,0,10,10,10,10,0,10,10,1
+B,10,10,10,2,0,10,10,10,10,0,10,10,1
+AD,10,10,10,0,0,10,10,10,10,0,10,10,1
+BD,10,10,10,2,0,10,10,10,10,0,10,10,1
+soft,10,10,10,0,0,10,10,10,10,6,4,10,1

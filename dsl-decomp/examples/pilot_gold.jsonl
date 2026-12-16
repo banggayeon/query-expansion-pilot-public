@@ -1,0 +1,3 @@
+{"qid":"constraints","group":"복합조건","sets":[["demo/N1","demo/N2"]],"conflicts":["demo/N3","demo/N4","demo/N5","demo/N6","demo/N8"]}
+{"qid":"compare","group":"설비별 비교","sets":[["demo/V1","demo/H1"]],"conflicts":["demo/V2","demo/H2"]}
+{"qid":"negation","group":"부정 범위","sets":[["demo/R1"]],"conflicts":["demo/R2"]}

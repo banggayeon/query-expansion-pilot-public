@@ -1,0 +1,13 @@
+﻿qid,group,system,mode,k,status,plan_failed,partial,route_error,empty,raw_empty,raw_hit,hit,gain,loss,raw_pool_hit,pool_hit,pool_gain,pool_loss,candidate_miss,budget_miss,ranking_miss,labeled,raw_conflict,conflict,conflict_added,conflict_removed,conflict_to_empty,raw_strict,strict,strict_gain,strict_loss,lex_pool_hit,lex_top_hit,dense_used,dense_labeled,dense_pool_hit,dense_top_hit,union_pool_hit,union_only,dense_rescue,fusion_gain,fusion_loss,fusion_new_conflict,dense_only_conflict
+compare,설비별 비교,direct,bm25,10,partial,0,1,0,1,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+compare,설비별 비교,planned,bm25,10,partial,0,1,0,1,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+compare,설비별 비교,raw,bm25,10,raw,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+compare,설비별 비교,single,bm25,10,partial,0,1,0,1,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+constraints,복합조건,direct,bm25,10,ok,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,1,1,0,0,1,0,0,1,1,0,1,1,0,0,,,,,,,,,
+constraints,복합조건,planned,bm25,10,ok,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,1,1,0,0,1,0,0,1,1,0,1,1,0,0,,,,,,,,,
+constraints,복합조건,raw,bm25,10,raw,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,1,1,0,0,,,,,,,,,
+constraints,복합조건,single,bm25,10,ok,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,1,1,0,0,1,0,0,1,1,0,1,1,0,0,,,,,,,,,
+negation,부정 범위,direct,bm25,10,ok,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,1,1,0,0,,,,,,,,,
+negation,부정 범위,planned,bm25,10,ok,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,1,1,0,0,,,,,,,,,
+negation,부정 범위,raw,bm25,10,raw,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,1,1,0,0,,,,,,,,,
+negation,부정 범위,single,bm25,10,ok,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,1,1,0,0,,,,,,,,,

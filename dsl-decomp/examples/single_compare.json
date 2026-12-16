@@ -1,0 +1,15 @@
+{
+  "goals": [{
+    "need": "EQ-17의 펌프 떨림 사례와 EQ-28의 모터 과열 사례를 각각 찾아줘",
+    "scope": {
+      "should": [
+        {"must":[{"field":"equipment","op":"eq","value":"EQ-17"},{"match":"펌프 떨림","operator":"and"}]},
+        {"must":[{"field":"equipment","op":"eq","value":"EQ-28"},{"match":"모터 과열","operator":"and"}]}
+      ],
+      "minimum_should_match":1
+    },
+    "rank":{"should":[{"match":"펌프 떨림","operator":"and"},{"match":"모터 과열","operator":"and"}],"minimum_should_match":1},
+    "verify":["설비와 현상이 일치하는지 확인"]
+  }],
+  "unresolved":[]
+}

@@ -1,0 +1,39 @@
+{
+  "constraints": {
+    "query": {
+      "bool": {
+        "filter": [
+          {"term":{"equipment_id":"EQ-17"}},
+          {"range":{"written_at":{"gte":"2026-11-01T00:00:00+09:00","lt":"2026-12-01T00:00:00+09:00"}}},
+          {"bool":{"should":[{"match":{"body":"온도"}},{"match":{"body":"압력"}}],"minimum_should_match":1}},
+          {"match_phrase":{"body":{"query":"센서 교체","slop":1}}}
+        ],
+        "must_not": {"multi_match":{"query":"점검 예정","fields":["title","body"],"type":"phrase","slop":0}},
+        "must": {"match":{"body":{"query":"센서 교체","operator":"and"}}},
+        "should": [{"match":{"body":{"query":"야간","boost":2}}}],
+        "minimum_should_match": 0
+      }
+    }
+  },
+  "compare": {
+    "query": {
+      "dis_max": {
+        "queries":[
+          {"bool":{"filter":{"term":{"equipment_id":"EQ-17"}},"must":{"multi_match":{"query":"펌프 떨림","fields":["title^1.6","body"],"operator":"and"}}}},
+          {"bool":{"filter":{"term":{"equipment_id":"EQ-28"}},"must":{"multi_match":{"query":"모터 과열","fields":["title^1.6","body"],"operator":"and"}}}}
+        ],
+        "tie_breaker":0.25
+      }
+    }
+  },
+  "negation": {
+    "query": {
+      "bool": {
+        "filter":{"term":{"equipment_id":{"value":"EQ-17"}}},
+        "must":{"multi_match":{"query":"온도 알람","fields":["title^1.6","body"],"type":"phrase"}},
+        "should":{"match":{"body":{"query":"해결","boost":2}}},
+        "minimum_should_match":0
+      }
+    }
+  }
+}
